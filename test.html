@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Player Registration</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 100px;">
+  <h2>⚽ Test Registration Submit</h2>
+  <p>Click the button below to send demo player data to your Google Sheet.</p>
+  <button id="testBtn" style="padding: 12px 25px; font-size: 16px; background: green; color: white; border: none; border-radius: 5px; cursor: pointer;">
+    Send Demo Data
+  </button>
+
+  <script>
+    document.getElementById("testBtn").addEventListener("click", function(){
+        const demoData = {
+            playerName: "Demo Player",
+            jerseyNumber: "10",
+            jerseySize: "L",
+            position: "Forward",
+            phoneNumber: "01700000000"
+        };
+
+        fetch("https://script.google.com/macros/s/AKfycbzIm_9DbuJfcWPFAye6bs6ccY8nuQDP_MP8JeRsmD2fbxYhIYiEwdFH2iaQV4b53kF_/exec", {
+            method: "POST",
+            body: JSON.stringify(demoData),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+        .then(res => res.text())
+        .then(data => {
+            alert("✅ Demo Registration Successful! Check your Google Sheet.");
+        })
+        .catch(err => alert("❌ Error: " + err));
+    });
+  </script>
+</body>
+</html>
